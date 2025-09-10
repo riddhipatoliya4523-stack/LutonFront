@@ -1,3 +1,4 @@
+// src/components/HomeSlider.js
 import React from "react";
 import { Carousel, Button } from "antd";
 import styled, { keyframes } from "styled-components";
@@ -16,7 +17,8 @@ const kenBurns = keyframes`
 const Hero = styled.div`
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
 
   .ant-carousel,
   .ant-carousel .slick-slider,
@@ -26,12 +28,23 @@ const Hero = styled.div`
     height: 100%;
   }
 
+  .slick-dots {
+    bottom: 20px;
+  }
+
   .slick-dots li button {
     background: #fff !important;
     opacity: 0.7;
   }
   .slick-dots li.slick-active button {
-    background: #ff6f61 !important; // modern coral active dot
+    background: #ff6f61 !important;
+  }
+
+  @media (max-width: 768px) {
+    min-height: 70vh;
+  }
+  @media (max-width: 480px) {
+    min-height: 60vh;
   }
 `;
 
@@ -39,14 +52,14 @@ const Hero = styled.div`
 const SlideImageWrapper = styled.div`
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   overflow: hidden;
 
   @media (max-width: 768px) {
-    height: 60vh;
+    min-height: 70vh;
   }
   @media (max-width: 480px) {
-    height: 50vh;
+    min-height: 60vh;
   }
 `;
 
@@ -71,7 +84,8 @@ const SlideContent = styled(motion.div)`
   color: white;
   z-index: 2;
   text-align: center;
-  max-width: 600px;
+  max-width: 700px;
+  padding: 0 20px;
 
   h1 {
     font-size: 52px;
@@ -94,11 +108,12 @@ const SlideContent = styled(motion.div)`
 
     button {
       font-weight: 600;
-      padding: 14px 40px;
+      padding: 14px 32px;
       font-size: 16px;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
       border: none;
+      border-radius: 6px;
     }
 
     .primary-btn {
@@ -106,41 +121,40 @@ const SlideContent = styled(motion.div)`
       color: white;
     }
     .primary-btn:hover {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       color: #ff6f61;
       transform: scale(1.05);
-      box-shadow: 0 12px 25px rgba(255, 50, 150, 0.4);
     }
 
     .secondary-btn {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       color: #ff6f61;
-      font-weight: 600;
     }
     .secondary-btn:hover {
       background: #ff6f61;
       color: white;
       transform: scale(1.05);
-      box-shadow: 0 12px 25px rgba(255, 50, 150, 0.4);
     }
   }
 
   @media (max-width: 768px) {
+    top: 35%;
     h1 {
-      font-size: 36px;
+      font-size: 34px;
     }
     p {
       font-size: 16px;
     }
     .buttons button {
-      padding: 12px 30px;
+      padding: 12px 24px;
       font-size: 14px;
     }
   }
 
   @media (max-width: 480px) {
+    top: 30%;
     h1 {
-      font-size: 28px;
+      font-size: 26px;
     }
     p {
       font-size: 14px;
@@ -165,7 +179,7 @@ const effects = [
 const HomeSlider = () => {
   return (
     <Hero>
-      <Carousel autoplay autoplaySpeed={5000} infinite dots arrows={false} pauseOnHover={false}>
+      <Carousel autoplay autoplaySpeed={5000} dots arrows={false} pauseOnHover={false}>
         {map(SLIDES, (item, idx) => (
           <SlideImageWrapper key={idx}>
             <SlideImage
@@ -193,14 +207,22 @@ const HomeSlider = () => {
                 <Button
                   className="primary-btn"
                   size="large"
-                  onClick={() => window.open("/catalogues/E_CATALOGUE_13_06_2025.pdf", "_blank", "noopener,noreferrer")}
+                  onClick={() =>
+                    window.open(
+                      "/catalogues/E_CATALOGUE_13_06_2025.pdf",
+                      "_blank",
+                      "noopener,noreferrer"
+                    )
+                  }
                 >
                   Download E-Catalogue
                 </Button>
                 <Button
                   className="secondary-btn"
                   size="large"
-                  onClick={() => window.open(item.productLink, "_blank", "noopener,noreferrer")}
+                  onClick={() =>
+                    window.open(item.productLink, "_blank", "noopener,noreferrer")
+                  }
                 >
                   Visit Product Catalogue
                 </Button>

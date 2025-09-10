@@ -47,7 +47,8 @@ const FooterSection = styled(motion.div)`
   margin-bottom: 40px;
 
   @media (max-width: 768px) {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    text-align: center;
   }
 `;
 
@@ -67,6 +68,11 @@ const SectionTitle = styled.h3`
     height: 3px;
     background: linear-gradient(135deg, #4a90e2, #357abd);
     border-radius: 2px;
+
+    @media (max-width: 768px) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
   }
 `;
 
@@ -75,32 +81,13 @@ const CompanyLogo = styled.div`
   align-items: center;
   margin-bottom: 20px;
 
-  .logo-icon {
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, #4a90e2, #357abd);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 768px) {
     justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 1.3rem;
-    margin-right: 15px;
-    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.25);
-  }
-
-  .logo-text {
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: white;
-    margin-bottom: 4px;
-  }
-
-  .logo-subtitle {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
-    display: block;
   }
 `;
 
@@ -120,10 +107,14 @@ const ContactItem = styled.div`
 
   &:hover {
     color: white;
-
     .anticon {
       color: #357abd;
     }
+  }
+
+  @media (max-width: 768px) {
+    justify-content: center;
+    text-align: center;
   }
 `;
 
@@ -139,6 +130,10 @@ const QuickLink = styled(Link)`
     color: #4a90e2;
     padding-left: 10px;
   }
+
+  @media (max-width: 768px) {
+    padding-left: 0 !important;
+  }
 `;
 
 const ProductLink = styled(Link)`
@@ -153,12 +148,20 @@ const ProductLink = styled(Link)`
     color: #4a90e2;
     padding-left: 10px;
   }
+
+  @media (max-width: 768px) {
+    padding-left: 0 !important;
+  }
 `;
 
 const SocialLinks = styled.div`
   display: flex;
   gap: 15px;
   margin-top: 20px;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
 `;
 
 const SocialIcon = styled.a`
@@ -210,7 +213,8 @@ const CertificationBadges = styled.div`
 
   @media (max-width: 768px) {
     justify-content: center;
-    margin-top: 15px;
+    margin: 15px 0;
+    flex-wrap: wrap;
   }
 `;
 
@@ -237,15 +241,8 @@ const Footer = () => {
   ];
 
   const products = [
-    // { path: '/produscts', label: '300x300 MM Digital Parking Tiles' },
-    {
-      path: routeConstant.PRODUCT_400x400,
-      label: "400x400 MM Digital Parking Tiles",
-    },
-    {
-      path: routeConstant.PRODUCT_500x500,
-      label: "500x500 MM Digital Parking Tiles",
-    },
+    { path: routeConstant.PRODUCT_400x400, label: "400x400 MM Digital Parking Tiles" },
+    { path: routeConstant.PRODUCT_500x500, label: "500x500 MM Digital Parking Tiles" },
   ];
 
   return (
@@ -253,51 +250,24 @@ const Footer = () => {
       <FooterContent>
         <Row gutter={[40, 40]}>
           {/* Company Info */}
-          <Col xs={24} sm={12} lg={6}>
-            <FooterSection
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
+          <Col xs={24} sm={12} md={12} lg={6}>
+            <FooterSection>
               <CompanyLogo>
                 <a href="/">
-                  <img
-                    src="./logo.png"
-                    height="50"
-                    width="50"
-                    alt="Luton Ceramic"
-                  />
+                  <img src="./logo.png" height="50" width="50" alt="Luton Ceramic" />
                 </a>
               </CompanyLogo>
-              <p
-                style={{
-                  color: "rgba(255, 255, 255, 0.8)",
-                  lineHeight: "1.6",
-                  marginBottom: "20px",
-                  fontSize: "1rem",
-                }}
-              >
-                Leading manufacturer of premium digital parking tiles in India.
-                We combine traditional craftsmanship with modern technology to
-                create durable and aesthetic parking solutions.
+              <p style={{ color: "rgba(255, 255, 255, 0.8)", lineHeight: "1.6", marginBottom: "20px", fontSize: "1rem" }}>
+                Leading manufacturer of premium digital parking tiles in India. We combine traditional craftsmanship with modern technology to create durable and aesthetic parking solutions.
               </p>
               <SocialLinks>
-                <SocialIcon
-                  href="https://www.facebook.com/share/1B7dWXs4Tr/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <SocialIcon href="https://www.facebook.com/share/1B7dWXs4Tr/" target="_blank" rel="noopener noreferrer">
                   <FaFacebook />
                 </SocialIcon>
-                <SocialIcon
-                  href="https://www.instagram.com/luton_ceramic?igsh=b29ycjltZ2c2aW51"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <SocialIcon href="https://www.instagram.com/luton_ceramic?igsh=b29ycjltZ2c2aW51" target="_blank" rel="noopener noreferrer">
                   <FaInstagram />
                 </SocialIcon>
-                <SocialIcon>
+                <SocialIcon href="#" target="_blank" rel="noopener noreferrer">
                   <FaLinkedin />
                 </SocialIcon>
               </SocialLinks>
@@ -305,66 +275,36 @@ const Footer = () => {
           </Col>
 
           {/* Quick Links */}
-          <Col xs={24} sm={12} lg={4}>
-            <FooterSection
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
+          <Col xs={24} sm={12} md={6} lg={4}>
+            <FooterSection>
               <SectionTitle>Quick Links</SectionTitle>
               {map(quickLinks, (link, index) => (
-                <QuickLink key={index} to={link.path}>
-                  {link.label}
-                </QuickLink>
+                <QuickLink key={index} to={link.path}>{link.label}</QuickLink>
               ))}
             </FooterSection>
           </Col>
 
           {/* Products */}
-          <Col xs={24} sm={12} lg={6}>
-            <FooterSection
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
+          <Col xs={24} sm={12} md={6} lg={6}>
+            <FooterSection>
               <SectionTitle>Our Products</SectionTitle>
               {map(products, (product, index) => (
-                <ProductLink key={index} to={product.path}>
-                  {product.label}
-                </ProductLink>
+                <ProductLink key={index} to={product.path}>{product.label}</ProductLink>
               ))}
             </FooterSection>
           </Col>
 
-          {/* Contact & Newsletter */}
-          <Col xs={24} sm={12} lg={8}>
-            <FooterSection
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-            >
+          {/* Contact */}
+          <Col xs={24} sm={12} md={12} lg={8}>
+            <FooterSection>
               <SectionTitle>Contact Us</SectionTitle>
               <ContactItem>
                 <EnvironmentOutlined />
-                <div>
-                  Srv no.555, Morbi-Jetpar Road,
-                  <br />
-                  Opp. Viratnagar, At Rangpar,
-                  <br />
-                  Morbi-2 (Gujarat) INDIA
-                </div>
+                <div>Srv no.555, Morbi-Jetpar Road,<br />Opp. Viratnagar, At Rangpar,<br />Morbi-2 (Gujarat) INDIA</div>
               </ContactItem>
               <ContactItem>
                 <PhoneOutlined />
-                <div>
-                  {HeaderLang.CONTACT1}
-                  <br />
-                  { }
-                  {HeaderLang.CONTACT2}
-                </div>
+                <div>{HeaderLang.CONTACT1}<br />{HeaderLang.CONTACT2}</div>
               </ContactItem>
               <ContactItem>
                 <MailOutlined />
@@ -380,44 +320,28 @@ const Footer = () => {
       </FooterContent>
 
       <BottomBar>
-        <Row justify="space-between" align="middle">
-          <Col span={8}>
+        <Row justify="space-between" align="middle" gutter={[20, 20]}>
+          <Col xs={24} md={8} style={{ textAlign: "center" }}>
             <CopyrightText>
-              © 2025{" "}
-              <span className="company-name">Luton Ceramic Pvt. Ltd.</span> All
-              rights reserved. Manufacturing Excellence Since 2016.
+              © 2025 <span className="company-name">Luton Ceramic Pvt. Ltd.</span> All rights reserved. Manufacturing Excellence Since 2016.
             </CopyrightText>
           </Col>
-          <Col span={6}>
+
+          <Col xs={24} md={8} style={{ textAlign: "center" }}>
             <CertificationBadges>
               <Badge>ISO Certified</Badge>
               <Badge>Export Quality</Badge>
               <Badge>Made in India</Badge>
             </CertificationBadges>
           </Col>
-          <Col span={8}>
+
+          <Col xs={24} md={8} style={{ textAlign: "center" }}>
             <ContactInfo>
-              <a
-                href="https://wa.me/919484990960"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: "none", color: "inherit" }}
-              >
-                <ContactItem>
-                  DESIGN BY :&nbsp; &nbsp; <StyledIcon component={PhoneFilled} />
-                  Tirth Patoliya
-                </ContactItem>
+              <a href="https://wa.me/919484990960" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit" }}>
+                <ContactItem>DESIGN BY:&nbsp; <StyledIcon component={PhoneFilled} /> Tirth Patoliya</ContactItem>
               </a>
-              <a
-                href="https://wa.me/916355189178"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: "none", color: "inherit" }}
-              >
-                <ContactItem>
-                  <StyledIcon component={PhoneFilled} />
-                  Riddhi Patoliya
-                </ContactItem>
+              <a href="https://wa.me/916355189178" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit" }}>
+                <ContactItem><StyledIcon component={PhoneFilled} /> Riddhi Patoliya</ContactItem>
               </a>
             </ContactInfo>
           </Col>
