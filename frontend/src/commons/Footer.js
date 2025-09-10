@@ -330,7 +330,7 @@ const Footer = () => {
           <Col xs={24} md={8} style={{ textAlign: "center" }}>
             <CertificationBadges>
               <Badge>ISO Certified</Badge>
-              {/* <Badge>Export Quality</Badge> */}
+              <Badge>Export Quality</Badge>
               <Badge>Made in India</Badge>
             </CertificationBadges>
           </Col>
